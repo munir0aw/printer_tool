@@ -1,0 +1,14 @@
+services:
+  printer-mcp:
+    build: .
+    container_name: printer-mcp
+    ports:
+      - "8495:8495"
+    environment:
+      - PRINTER_API_KEY=${PRINTER_API_KEY}
+    volumes:
+      # Share host print spooler so the container sees office printers
+      - type: npipe
+        source: \\.\pipe\spoolss
+        target: \\.\pipe\spoolss
+    restart: unless-stopped
